@@ -1,0 +1,10 @@
+{
+  "name": "design-director",
+  "version": "0.1.0",
+  "description": "Art-directs website and UI builds in Claude Code so they don't come out as AI slop: product brief, a direction from the audience's own world, checked free sources, and screenshot verification at desktop and phone width.",
+  "author": { "name": "flawnull" },
+  "homepage": "https://github.com/flawnull/claude-design-director",
+  "repository": "https://github.com/flawnull/claude-design-director",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "ui", "landing-page", "redesign", "skill"]
+}

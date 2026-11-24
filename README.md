@@ -1,0 +1,50 @@
+# design-director
+
+A Claude Code skill that art-directs website and UI builds, so they stop coming out as the same dark SaaS hero with three feature cards.
+
+You ask for a site, a redesign or a new page. It does what a design director would:
+
+1. **Writes the product brief itself** (PRODUCT.md) from your repo, README and live site. It asks you at most three factual questions and never asks for colours, fonts or "references you like".
+2. **Finds a direction in your audience's own world**, not your category's. It lists seven visual systems your users know by heart and picks one. With [impeccable](https://impeccable.style) installed, impeccable's catalog roll and decision page do this step. You click once, or say "just build" and click nothing.
+3. **Builds from checked free sources:** fonts from the Fontshare API, components from Meta's Astryx or 21st.dev, sounds from uisfx, and references from godly.design and Unsection. Every source was fetched and checked; dead links are listed, so it doesn't send you to them.
+4. **Verifies by looking:** screenshots at 1440 and 390 width, taken at rest (animations settled, dev overlays hidden), plus horizontal-overflow and console-error checks. With impeccable, a fresh reviewer judges the result against the direction before it calls the work done.
+
+## Install
+
+As a plugin (works in local and cloud Claude Code sessions):
+
+```
+/plugin marketplace add flawnull/claude-design-director
+/plugin install design-director@design-director
+```
+
+Or as a plain skill:
+
+```bash
+git clone https://github.com/flawnull/claude-design-director
+ln -s "$PWD/claude-design-director/skills/design-director" ~/.claude/skills/design-director
+```
+
+Recommended alongside it: [impeccable](https://impeccable.style) for the direction roll, the decision page and the finish review. Without impeccable, the skill falls back to its own direction method.
+
+Screenshots need Playwright in the project you are designing: `npm i -D playwright && npx playwright install chromium`.
+
+## Use
+
+Ask Claude Code for UI work in plain words: "redesign the landing page", "build a site for X", "make this dashboard look good". The skill triggers on its own. You can also call it by name: `/design-director`.
+
+## What's inside
+
+| File | What it does |
+|---|---|
+| `skills/design-director/SKILL.md` | The workflow: size the job, product truth, direction, build, verify, hand over |
+| `references/sources.md` | Checked sources for references, components, fonts, colour, sound and motion, with what each is good for |
+| `references/astryx.md` | When to use Meta's Astryx, and how to add it to an existing Tailwind v4 app without breaking the cascade |
+| `references/lessons.md` | Failure patterns from real builds: phantom fonts, buttons pushed below the fold, animation artifacts in screenshots |
+| `scripts/shoot.mjs` | Screenshots at rest at desktop and phone width, with overflow and console-error checks |
+
+## Contributing
+
+Found a source that's dead, or a lesson from a real build? Open a PR to `references/`. Keep every claim checked: a source needs a fetch result, and a lesson needs the build it came from.
+
+MIT licence.

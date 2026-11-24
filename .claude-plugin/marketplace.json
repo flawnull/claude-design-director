@@ -1,0 +1,14 @@
+{
+  "name": "design-director",
+  "description": "Design-director skill for Claude Code: website and UI builds with a real art direction, checked sources and screenshot verification.",
+  "owner": {
+    "name": "flawnull"
+  },
+  "plugins": [
+    {
+      "name": "design-director",
+      "source": "./",
+      "description": "Art-directs website and UI builds so they don't come out as AI slop."
+    }
+  ]
+}
