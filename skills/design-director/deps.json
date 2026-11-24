@@ -1,0 +1,136 @@
+{
+  "verified": "2026-11-24",
+  "about": "Everything this skill relies on, at the version its notes were checked against. scripts/freshness.mjs compares each entry with what is installed and what is published now.",
+  "plugins": [
+    {
+      "name": "impeccable",
+      "marketplace": "impeccable",
+      "verified": "4.10.0",
+      "repo": "pbakaus/impeccable",
+      "notes": "SKILL.md steps 1, 3, 5 and the Companion skills table (verbs: context, init, concept-seed, serve-question, detect, first-viewport, shot; agents: finish reviewer, documenter)"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "marketplace": "ui-ux-pro-max-skill",
+      "verified": "2.15.0",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "notes": "Companion skills table (lookup only)"
+    },
+    {
+      "name": "context7",
+      "marketplace": "claude-plugins-official",
+      "verified": "any",
+      "repo": "anthropics/claude-plugins-official",
+      "notes": "Companion skills table"
+    }
+  ],
+  "npm": [
+    {
+      "name": "@astryxdesign/core",
+      "verified": "0.7.17",
+      "notes": "references/astryx.md (layer order, token names, gotchas, bundle cost)"
+    },
+    {
+      "name": "@astryxdesign/cli",
+      "verified": "0.7.17",
+      "notes": "references/astryx.md (build and component commands)"
+    },
+    {
+      "name": "uisfx",
+      "verified": "0.4.0",
+      "notes": "references/sources.md > Sound"
+    },
+    {
+      "name": "playwright",
+      "verified": "1.65.1",
+      "notes": "scripts/shoot.mjs (screenshot API)"
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://godly.design",
+      "expect": "up",
+      "notes": "sources.md > References"
+    },
+    {
+      "url": "https://unsection.com",
+      "expect": "up",
+      "notes": "sources.md > References"
+    },
+    {
+      "url": "https://www.awwwards.com",
+      "expect": "up",
+      "notes": "sources.md > References"
+    },
+    {
+      "url": "https://curated.design",
+      "expect": "up",
+      "notes": "sources.md > References"
+    },
+    {
+      "url": "https://supahero.io",
+      "expect": "up",
+      "notes": "sources.md > References"
+    },
+    {
+      "url": "https://details.so",
+      "expect": "up",
+      "notes": "sources.md > References"
+    },
+    {
+      "url": "https://www.deck.gallery",
+      "expect": "blocked",
+      "notes": "sources.md > References (403 to automated fetches)"
+    },
+    {
+      "url": "https://21st.dev",
+      "expect": "up",
+      "notes": "sources.md > Components"
+    },
+    {
+      "url": "https://coss.com/ui",
+      "expect": "up",
+      "notes": "sources.md > Components"
+    },
+    {
+      "url": "https://spell.sh",
+      "expect": "up",
+      "notes": "sources.md > Components"
+    },
+    {
+      "url": "https://api.fontshare.com/v2/fonts",
+      "expect": "up",
+      "notes": "sources.md > Fonts (API)"
+    },
+    {
+      "url": "https://fontsinuse.com",
+      "expect": "up",
+      "notes": "sources.md > Fonts"
+    },
+    {
+      "url": "https://uisfx.com",
+      "expect": "up",
+      "notes": "sources.md > Sound"
+    },
+    {
+      "url": "https://astryx.atmeta.com",
+      "expect": "up",
+      "notes": "references/astryx.md"
+    },
+    {
+      "url": "https://animationdictionary.com",
+      "expect": "dead",
+      "notes": "sources.md > Skip (dead links)"
+    },
+    {
+      "url": "https://kinetics.design",
+      "expect": "dead",
+      "notes": "sources.md > Skip (dead links)"
+    },
+    {
+      "url": "https://bencho.xyz",
+      "expect": "dead",
+      "notes": "sources.md > Skip (dead links)"
+    }
+  ]
+}

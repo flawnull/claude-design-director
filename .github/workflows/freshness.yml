@@ -1,0 +1,33 @@
+name: freshness
+# Weekly: check every plugin, npm package and source site the skill depends on (skills/design-director/deps.json).
+# On drift, open (or update) one issue listing what to re-verify.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: run
+        run: |
+          set +e
+          node skills/design-director/scripts/freshness.mjs --ci > report.txt
+          code=$?
+          cat report.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - if: steps.run.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Dependency drift: re-verify the skill notes"
+          body="$(printf 'The weekly freshness check found drift.\n\n```\n%s\n```\n' "$(cat report.txt)")"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

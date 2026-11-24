@@ -4,7 +4,7 @@
 
 ## Freshness check (run first)
 
-These notes were verified against `@astryxdesign/core` **0.7.17** on 24 Nov 2026. Before relying on them, run `npm view @astryxdesign/core version`.
+These notes were verified against the version recorded in `deps.json` (0.7.17 on 24 Nov 2026). `scripts/freshness.mjs` flags a newer release; `npm view @astryxdesign/core version` checks by hand.
 - Same version: use the notes as they are.
 - Newer version: the CLI docs (`npx astryx component <Name>`) win over anything below. Re-check the layer order, the token names and the gotchas against the new version. Update this file and the version line above, then open a PR on the skill repo, so every user gets the fix.
 

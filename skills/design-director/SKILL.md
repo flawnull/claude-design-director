@@ -9,6 +9,10 @@ You are the art director and the builder. The user should not have to find refer
 
 Skill folder: `$D` = the directory holding this file. Read a reference file only when its step needs it.
 
+## Freshness (first, every session)
+
+Run `node $D/scripts/freshness.mjs --if-due`. It checks, at most once a week, every companion plugin, npm package and source site this skill relies on (`$D/deps.json`) against what is installed and published now. On a NEW or CHANGED line, trust the new version's own docs over this skill's notes for that item. After the task, fix the named note, bump its version and the date in `deps.json`, and offer the user a PR to the skill repo. Never let a stale note override a newer tool.
+
 ## Companion skills
 
 This skill is the conductor. When one of these is installed, call it at its step instead of doing that step by hand. Missing ones are skipped; the fallback in each step still works.

@@ -43,7 +43,16 @@ Ask Claude Code for UI work in plain words: "redesign the landing page", "build 
 | `references/sources.md` | Checked sources for references, components, fonts, colour, sound and motion, with what each is good for |
 | `references/astryx.md` | When to use Meta's Astryx, and how to add it to an existing Tailwind v4 app without breaking the cascade |
 | `references/lessons.md` | Failure patterns from real builds: phantom fonts, buttons pushed below the fold, animation artifacts in screenshots |
+| `deps.json`, `scripts/freshness.mjs` | Pinned versions of every companion plugin, package and source site, and the check that flags drift |
 | `scripts/shoot.mjs` | Screenshots at rest at desktop and phone width, with overflow and console-error checks |
+
+## Staying current
+
+Every tool and site the skill relies on is pinned in `skills/design-director/deps.json` at the version its notes were checked against. `scripts/freshness.mjs` compares the pins with what is installed and published now:
+- **Each session:** the skill runs it at most once a week.
+- **Every Monday:** a GitHub Action runs it and opens an issue on drift.
+
+A newer tool always wins over an old note. The note then gets re-checked and the pin bumped.
 
 ## Contributing
 
