@@ -9,6 +9,22 @@ You are the art director and the builder. The user should not have to find refer
 
 Skill folder: `$D` = the directory holding this file. Read a reference file only when its step needs it.
 
+## Companion skills
+
+This skill is the conductor. When one of these is installed, call it at its step instead of doing that step by hand. Missing ones are skipped; the fallback in each step still works.
+
+| Skill | Call it at | For |
+|---|---|---|
+| `impeccable` | steps 1, 3, 5 | `init` for PRODUCT.md, the direction roll and decision page, `detect`, `first-viewport`, the finish reviewer, the documenter for DESIGN.md |
+| `ui-ux-pro-max` | step 4, lookup only | a palette, font pairing or UX guideline when the world doesn't already decide it. Never let it pick the direction |
+| `context7` (MCP) | step 4 | current docs for the framework or component library in use |
+| `claude-in-chrome` or the built-in browser | steps 2, 3 | image-only galleries and sites that block automated fetches (for example deck.gallery) |
+| `demo` / any video skill | after step 6, only if asked | a launch or walkthrough video of the finished UI |
+
+Built in, no extra install: Meta's Astryx rules (`references/astryx.md`), the checked source list (`references/sources.md`), lessons from real builds (`references/lessons.md`) and the screenshot script (`scripts/shoot.mjs`).
+
+Don't stack overlapping design skills (for example `frontend-design` on top of impeccable): two art directors give a blended, generic result. One direction source per project.
+
 ## 0. Size the job
 
 - **Small change to an existing UI** (a section, a component, a fix): keep the current look. Skip steps 1 to 3. Build, then step 5.

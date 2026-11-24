@@ -25,6 +25,8 @@ git clone https://github.com/flawnull/claude-design-director
 ln -s "$PWD/claude-design-director/skills/design-director" ~/.claude/skills/design-director
 ```
 
+It works as a conductor: when companion skills are installed, it calls each one at its step (impeccable for direction and review, ui-ux-pro-max as a lookup, context7 for library docs, a browser skill for image-only galleries). Meta's Astryx rules, the source list and the screenshot script are built in.
+
 Recommended alongside it: [impeccable](https://impeccable.style) for the direction roll, the decision page and the finish review. Without impeccable, the skill falls back to its own direction method.
 
 Screenshots need Playwright in the project you are designing: `npm i -D playwright && npx playwright install chromium`.
