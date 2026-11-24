@@ -118,7 +118,7 @@ await Promise.all(
     }
     // Datacenter runners get bot-blocked by some sites that real browsers reach fine.
     const ciBlock = process.argv.includes("--ci") && u.expect === "up" && (state === "blocked" || state === "unreachable");
-    if (state === u.expect) report("OK", u.url, state);
+    if (state === u.expect || (u.expect === "dead" && state === "unreachable")) report("OK", u.url, state);
     else if (ciBlock) report("OK", u.url, `${state} from the CI runner (bot-blocked datacenter IP); not counted`);
     else report("CHANGED", u.url, `expected ${u.expect}, now ${state}. Update: ${u.notes}`);
   }),
