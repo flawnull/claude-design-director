@@ -2,6 +2,12 @@
 
 `@astryxdesign/core`: React 19 and StyleX, 150+ accessible components, prebuilt CSS, theme packages and a CLI with offline docs. It was in beta (0.7.x) as of Nov 2026, MIT licence. Site: astryx.atmeta.com.
 
+## Freshness check (run first)
+
+These notes were verified against `@astryxdesign/core` **0.7.17** on 24 Nov 2026. Before relying on them, run `npm view @astryxdesign/core version`.
+- Same version: use the notes as they are.
+- Newer version: the CLI docs (`npx astryx component <Name>`) win over anything below. Re-check the layer order, the token names and the gotchas against the new version. Update this file and the version line above, then open a PR on the skill repo, so every user gets the fix.
+
 ## When to use it
 
 - **New React app with no UI system:** yes. Start from `npx @astryxdesign/cli build "<what you are building>"`, then look up APIs with `npx astryx component <Name>` (offline, cheap; no web search needed). Theme it to the chosen world through its CSS custom properties, never by wrapping components.
