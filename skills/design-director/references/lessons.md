@@ -14,6 +14,9 @@ Failure patterns found in real projects. Check new work against each.
 - **Measure the first viewport per width.** A six-line headline plus a drawing pushed the primary button below the fold at 1440x900. Fix the content order (actions before illustration) before shrinking type.
 - **Phones: don't stack a multi-panel hero into one long column.** Four panels stacked to about 2,400 px. A horizontal scroll-snap strip with the next panel peeking in (86% width) keeps the concept and fits the first screen.
 - **No bar down one side of a box.** Result verdicts drawn as a 6 px left border read as template. Use a full tint of the world's spot colour or a full border.
+- **Headlines must stay true.** "The rules change on 11 December 2027" implied nothing applied yet, while part of the law already applied. Check every headline claim against the product brief's facts.
+- **No fake shortcuts.** A/B/C keycaps (`<kbd>`) on options promised keyboard shortcuts nothing handled. Wire them, or print the letters as plain text.
+- **No step eyebrow over a stepper.** "Step 1 of 5" above a panel repeats what the stepper already shows.
 - **Dates as one ruler.** Three milestone cards in a separate timeline section became one ruler inside the hero, with a "today" marker placed by date.
 
 ## Verifying
