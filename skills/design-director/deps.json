@@ -53,6 +53,27 @@
       "path": "skills/apple-design/SKILL.md",
       "verified": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
       "notes": "references/apple-design.md (vendored copy, MIT)"
+    },
+    {
+      "name": "web-interface-guidelines",
+      "repo": "vercel-labs/web-interface-guidelines",
+      "path": "command.md",
+      "verified": "4ecfb9fb8d1d3b7009674869b3aaee2f904042e1",
+      "notes": "references/web-interface-guidelines.md (vendored copy, MIT)"
+    },
+    {
+      "name": "better-typography",
+      "repo": "jakubkrehel/skills",
+      "path": "skills/better-typography",
+      "verified": "8d4b209ca77781803db4736fc2798f3f265bdca0",
+      "notes": "references/better-typography/ (vendored copy, MIT)"
+    },
+    {
+      "name": "better-accessibility",
+      "repo": "jakubkrehel/skills",
+      "path": "skills/better-accessibility",
+      "verified": "8d4b209ca77781803db4736fc2798f3f265bdca0",
+      "notes": "references/better-accessibility/ (vendored copy, MIT)"
     }
   ],
   "urls": [

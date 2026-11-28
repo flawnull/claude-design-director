@@ -25,7 +25,7 @@ git clone https://github.com/flawnull/claude-design-director
 ln -s "$PWD/claude-design-director/skills/design-director" ~/.claude/skills/design-director
 ```
 
-It works as a conductor: when companion skills are installed, it calls each one at its step (impeccable for direction and review, ui-ux-pro-max as a lookup, context7 for library docs, a browser skill for image-only galleries). Meta's Astryx rules, Emil Kowalski's Apple-style motion rules, the source list and the screenshot script are built in.
+It works as a conductor: when companion skills are installed, it calls each one at its step (impeccable for direction and review, ui-ux-pro-max as a lookup, context7 for library docs, a browser skill for image-only galleries). Meta's Astryx rules, Emil Kowalski's Apple-style motion rules, Vercel's Web Interface Guidelines, Jakub Krehel's typography and accessibility rules, the source list and the screenshot script are built in.
 
 Recommended alongside it: [impeccable](https://impeccable.style) for the direction roll, the decision page and the finish review. Without impeccable, the skill falls back to its own direction method.
 
@@ -43,6 +43,8 @@ Ask Claude Code for UI work in plain words: "redesign the landing page", "build 
 | `references/sources.md` | Checked sources for references, components, fonts, colour, sound and motion, with what each is good for |
 | `references/astryx.md` | When to use Meta's Astryx, and how to add it to an existing Tailwind v4 app without breaking the cascade |
 | `references/apple-design.md` | Emil Kowalski's [apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) skill (MIT), vendored: springs, interruptible gestures, momentum, materials, type tracking and reduced-motion, used in the build and verify steps |
+| `references/web-interface-guidelines.md` | Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT), vendored: the code-level review checklist in the verify step |
+| `references/better-typography/`, `references/better-accessibility/` | Jakub Krehel's [better-typography and better-accessibility](https://github.com/jakubkrehel/skills) skills (MIT), vendored: type rendering rules and WCAG 2.2 rules for the build and verify steps |
 | `references/lessons.md` | Failure patterns from real builds: phantom fonts, buttons pushed below the fold, animation artifacts in screenshots |
 | `deps.json`, `scripts/freshness.mjs` | Pinned versions of every companion plugin, package and source site, and the check that flags drift |
 | `scripts/shoot.mjs` | Screenshots at rest at desktop and phone width, with overflow and console-error checks |
