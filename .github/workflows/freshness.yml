@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: 22
       - id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set +e
           node skills/design-director/scripts/freshness.mjs --ci > report.txt

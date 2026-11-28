@@ -25,7 +25,7 @@ This skill is the conductor. When one of these is installed, call it at its step
 | `claude-in-chrome` or the built-in browser | steps 2, 3 | image-only galleries and sites that block automated fetches (for example deck.gallery) |
 | `demo` / any video skill | after step 6, only if asked | a launch or walkthrough video of the finished UI |
 
-Built in, no extra install: Meta's Astryx rules (`references/astryx.md`), the checked source list (`references/sources.md`), lessons from real builds (`references/lessons.md`) and the screenshot script (`scripts/shoot.mjs`).
+Built in, no extra install: Meta's Astryx rules (`references/astryx.md`), Emil Kowalski's Apple-style motion and craft rules (`references/apple-design.md`, MIT), the checked source list (`references/sources.md`), lessons from real builds (`references/lessons.md`) and the screenshot script (`scripts/shoot.mjs`).
 
 Don't stack overlapping design skills (for example `frontend-design` on top of impeccable): two art directors give a blended, generic result. One direction source per project.
 
@@ -69,12 +69,13 @@ If the user names references or a look, that wins over everything here. If they 
 - The first viewport is the thesis: the offer, the primary action in its working form (a real first question, a real search, a real add-to-cart), and proof only this product has.
 - Write real copy for the real user. Never invent customers, logos, testimonials, prices or numbers.
 - One authored motion moment, off under `prefers-reduced-motion`. Theme the browser parts too: selection, caret, focus ring, scrollbar.
+- Anything a user can press, drag or flick (buttons, sheets, drawers, carousels, sliders), springs, translucent chrome and type tracking: follow `$D/references/apple-design.md`. It sets behaviour and finish, never the world from step 3.
 - Keep the project's tests, types and lint green.
 
 ## 5. Verify by looking
 
 1. `node $D/scripts/shoot.mjs <url> <out-dir>`: desktop and phone, plus dark when the site has it. Open every image.
-2. Check: the whole first viewport fits and the primary action is visible at both widths; no horizontal scroll at 390; text contrast ≥ 4.5:1; nothing overlaps or clips; every interactive state works (hover, focus, error, empty).
+2. Check: the whole first viewport fits and the primary action is visible at both widths; no horizontal scroll at 390; text contrast ≥ 4.5:1; nothing overlaps or clips; every interactive state works (hover, focus, error, empty). Where the UI moves or can be dragged, check it against the Quick Reference in `$D/references/apple-design.md`: press feedback on pointer-down, animations interruptible from the live value, enter and exit on the same path, and the reduced-motion, reduced-transparency and more-contrast variants.
 3. With impeccable: run `impeccable first-viewport`, `impeccable detect`, then its finish reviewer as a fresh subagent. Fix its findings in one batch and recapture once.
 4. Subtract: remove one decoration, font weight or section that isn't earning its place.
 

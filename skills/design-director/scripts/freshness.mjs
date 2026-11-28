@@ -104,6 +104,23 @@ for (const n of deps.npm) {
   }
 }
 
+// Vendored files: latest upstream commit touching the file against the commit the copy was taken from.
+for (const v of deps.vendored) {
+  try {
+    const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
+    const res = await fetchWithTimeout(`https://api.github.com/repos/${v.repo}/commits?path=${encodeURIComponent(v.path)}&per_page=1`, {
+      headers: { "user-agent": "design-director-freshness", accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    });
+    if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+    const latest = (await res.json())[0]?.sha;
+    if (!latest) throw new Error(`no commits found for ${v.path}`);
+    if (latest !== v.verified) report("NEW", v.name, `${v.repo}/${v.path} changed upstream (${latest.slice(0, 7)}, copy is ${v.verified.slice(0, 7)}). Merge into: ${v.notes}`);
+    else report("OK", v.name, latest.slice(0, 7));
+  } catch (e) {
+    report("UNKNOWN", v.name, `upstream check failed (${e.message})`);
+  }
+}
+
 // URLs: does each source still behave the way sources.md says?
 await Promise.all(
   deps.urls.map(async (u) => {

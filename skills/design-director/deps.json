@@ -46,6 +46,15 @@
       "notes": "scripts/shoot.mjs (screenshot API)"
     }
   ],
+  "vendored": [
+    {
+      "name": "apple-design",
+      "repo": "emilkowalski/skills",
+      "path": "skills/apple-design/SKILL.md",
+      "verified": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "notes": "references/apple-design.md (vendored copy, MIT)"
+    }
+  ],
   "urls": [
     {
       "url": "https://godly.design",
